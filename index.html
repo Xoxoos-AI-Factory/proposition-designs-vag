@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choisir un design — 10 propositions | VAG Recyclage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Inter", system-ui, sans-serif; background: #14171b; color: #e8eaed; line-height: 1.5; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.page { margin-bottom: 36px; }
+  header.page h1 { font-size: clamp(24px, 3.5vw, 36px); letter-spacing: -.5px; }
+  header.page p { color: #9aa3ad; margin-top: 8px; max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 26px; }
+  .card {
+    background: #1b2026; border: 1px solid #2a323b; border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: #4a5564; }
+  .preview {
+    position: relative; height: 300px; overflow: hidden; background: #fff;
+  }
+  .preview iframe {
+    width: 1280px; height: 960px;
+    transform: scale(.3125); transform-origin: 0 0;
+    border: 0; pointer-events: none;
+  }
+  .preview a.cover { position: absolute; inset: 0; }
+  .meta { padding: 16px 18px 18px; display: flex; gap: 14px; align-items: center; justify-content: space-between; }
+  .meta h2 { font-size: 16px; }
+  .meta h2 small { display: block; font-size: 12.5px; color: #9aa3ad; font-weight: 400; margin-top: 2px; }
+  .num { font-size: 12px; font-weight: 700; color: #ffa94d; letter-spacing: 1px; }
+  .open {
+    flex: none; background: #e8590c; color: #fff; font-weight: 600; font-size: 13.5px;
+    padding: 9px 16px; border-radius: 999px; text-decoration: none;
+  }
+  .open:hover { background: #cf4a05; }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <h1>10 propositions de design — VAG Recyclage</h1>
+    <p>Même contenu, dix directions artistiques. Cliquez sur une vignette pour ouvrir le design en taille réelle (testez aussi en réduisant la fenêtre pour le rendu mobile).</p>
+  </header>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+  const designs = [
+    ["design-01-atelier-sombre.html", "Atelier sombre", "Thème dark garage, accent orange, recherche géante"],
+    ["design-02-blanc-suisse.html", "Blanc suisse", "Minimalisme typographique, filets, un accent rouge"],
+    ["design-03-heritage.html", "Héritage", "Crème & serif, esprit garage vintage / youngtimer"],
+    ["design-04-industriel.html", "Industriel", "Condensé majuscules, jaune sécurité, signalétique d'atelier"],
+    ["design-05-blueprint.html", "Blueprint", "Plan technique bleu profond, références en mono"],
+    ["design-06-recyclage.html", "Économie circulaire", "Verts doux, angle écologie + économies"],
+    ["design-07-racing.html", "Racing", "Diagonales motorsport, rouge course, numéros géants"],
+    ["design-08-magazine.html", "Magazine", "Éditorial serif, grille asymétrique, esprit presse auto"],
+    ["design-09-bento.html", "Bento", "Grille de tuiles app-like, pastels, coins ronds"],
+    ["design-10-brutal.html", "Néo-brutaliste", "Bordures noires épaisses, ombres dures, couleurs franches"],
+  ];
+  const grid = document.getElementById("grid");
+  designs.forEach(([file, name, desc], i) => {
+    const n = String(i + 1).padStart(2, "0");
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="preview">
+        <iframe src="${file}" loading="lazy" scrolling="no" tabindex="-1" title="Aperçu ${name}"></iframe>
+        <a class="cover" href="${file}" aria-label="Ouvrir ${name}"></a>
+      </div>
+      <div class="meta">
+        <div>
+          <span class="num">DESIGN ${n}</span>
+          <h2>${name}<small>${desc}</small></h2>
+        </div>
+        <a class="open" href="${file}">Ouvrir</a>
+      </div>`;
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>

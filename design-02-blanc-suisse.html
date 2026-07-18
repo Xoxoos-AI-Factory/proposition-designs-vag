@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design 2 — Blanc suisse | VAG Recyclage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --ink:#111111;
+  --red:#e03131;
+  --rule:#e5e5e5;
+  --grey:#6b6b6b;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:var(--white);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input,select{font:inherit;color:inherit;background:none;border:none}
+svg{display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+@media(max-width:640px){.wrap{padding:0 16px}}
+
+/* ---------- Labels petites capitales ---------- */
+.label{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink);
+}
+.label--grey{color:var(--grey)}
+.label--red{color:var(--red)}
+
+/* ---------- Numérotation de section ---------- */
+.secnum{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.18em;
+  color:var(--grey);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- Bandeau haut ---------- */
+.topbar{border-bottom:1px solid var(--rule)}
+.topbar .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:38px;
+}
+.topbar__usp{display:flex;gap:28px;overflow:hidden}
+.topbar__usp span{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);
+}
+.topbar__usp svg{width:13px;height:13px;stroke:var(--ink)}
+.topbar select{
+  font-size:11px;font-weight:600;letter-spacing:.14em;cursor:pointer;
+  padding:4px 2px;appearance:auto;
+}
+@media(max-width:900px){.topbar__usp span:nth-child(2),.topbar__usp span:nth-child(3){display:none}}
+
+/* ---------- En-tête ---------- */
+.header{border-bottom:1px solid var(--rule);background:var(--white);position:sticky;top:0;z-index:50}
+.header__main{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:32px;
+  min-height:76px;
+}
+.logo{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.logo strong{font-size:19px;font-weight:800;letter-spacing:-.03em}
+.logo strong i{font-style:normal;color:var(--red)}
+.logo small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+@media(max-width:900px){.logo small{display:none}}
+
+/* Recherche soulignée d'un filet noir */
+.search{
+  display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--ink);
+  padding-bottom:8px;
+  max-width:560px;width:100%;
+  margin:0 auto;
+}
+.search svg{width:16px;height:16px;stroke:var(--ink);flex:none}
+.search input{
+  flex:1;min-width:0;font-size:14px;outline:none;
+}
+.search input::placeholder{color:#9a9a9a}
+.search button{
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  cursor:pointer;white-space:nowrap;color:var(--ink);
+}
+.search button:hover{color:var(--red)}
+.header__actions{display:flex;align-items:center;gap:24px}
+.action{display:inline-flex;align-items:center;gap:8px;position:relative}
+.action svg{width:18px;height:18px;stroke:var(--ink)}
+.action span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.action:hover span{color:var(--red)}
+.action .badge{
+  position:absolute;top:-7px;left:11px;
+  font-style:normal;font-size:9px;font-weight:700;line-height:1;
+  background:var(--red);color:#fff;padding:2px 4px;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:900px){
+  .header__main{grid-template-columns:auto auto;row-gap:0;min-height:0;padding-top:14px;padding-bottom:14px}
+  .search{grid-column:1/-1;order:3;margin-top:12px;max-width:none}
+  .action span{display:none}
+  .header__actions{gap:18px;justify-self:end}
+}
+
+/* ---------- Navigation ---------- */
+.nav{border-top:1px solid var(--rule)}
+.nav ul{
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
+}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{
+  display:block;padding:12px 18px 11px;
+  font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  border-bottom:2px solid transparent;white-space:nowrap;
+}
+.nav a:hover{border-bottom-color:var(--ink)}
+.nav a.is-active{border-bottom-color:var(--ink)}
+.nav a.nav--promo{color:var(--red)}
+.nav a.nav--promo:hover{border-bottom-color:var(--red)}
+.nav li:first-child a{padding-left:0}
+
+/* ---------- Héro typographique ---------- */
+.hero{border-bottom:1px solid var(--rule)}
+.hero .wrap{padding-top:96px;padding-bottom:96px}
+.hero__meta{
+  display:flex;align-items:center;gap:16px;margin-bottom:40px;flex-wrap:wrap;
+}
+.hero__meta .rule{flex:1;height:1px;background:var(--rule);min-width:40px}
+.hero h1{
+  font-size:clamp(42px,7.2vw,104px);
+  font-weight:900;
+  line-height:.98;
+  letter-spacing:-.045em;
+  max-width:18ch;
+}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero__sub{
+  margin-top:36px;
+  display:grid;grid-template-columns:minmax(0,58ch) auto;gap:32px;align-items:end;
+}
+.hero__sub p{font-size:16px;color:var(--grey);max-width:58ch}
+.hero__links{display:flex;gap:28px;white-space:nowrap}
+.hero__links a{
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:6px;
+}
+.hero__links a:hover{color:var(--red);border-bottom-color:var(--red)}
+@media(max-width:900px){
+  .hero .wrap{padding-top:64px;padding-bottom:64px}
+  .hero__sub{grid-template-columns:1fr}
+  .hero__links{flex-wrap:wrap;white-space:normal}
+}
+
+/* Grande recherche du héro */
+.hero__search{
+  margin-top:56px;
+  display:flex;align-items:center;gap:16px;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:14px;
+  max-width:780px;
+}
+.hero__search svg{width:22px;height:22px;stroke:var(--ink);flex:none}
+.hero__search input{
+  flex:1;min-width:0;outline:none;
+  font-size:clamp(16px,2.2vw,22px);font-weight:500;letter-spacing:-.01em;
+}
+.hero__search input::placeholder{color:#b3b3b3}
+.hero__search button{
+  font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  cursor:pointer;white-space:nowrap;
+}
+.hero__search button:hover{color:var(--red)}
+.hero__hint{margin-top:12px;font-size:12px;color:var(--grey);letter-spacing:.02em}
+.hero__hint b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Chiffres clés sous le héro */
+.stats{border-bottom:1px solid var(--rule)}
+.stats .wrap{
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat{
+  padding:28px 24px 28px 0;
+  border-left:1px solid var(--rule);
+  padding-left:24px;
+}
+.stat:first-child{border-left:none;padding-left:0}
+.stat strong{
+  display:block;font-size:clamp(22px,2.6vw,32px);font-weight:800;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;line-height:1.1;
+}
+.stat span{display:block;margin-top:6px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+@media(max-width:800px){
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat{border-left:none;padding-left:0;border-top:1px solid var(--rule)}
+  .stat:nth-child(-n+2){border-top:none}
+  .stat:nth-child(even){border-left:1px solid var(--rule);padding-left:20px}
+}
+
+/* ---------- Têtes de section ---------- */
+.section{border-bottom:1px solid var(--rule)}
+.section__head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:24px;
+  padding:64px 0 40px;
+}
+.section__title{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.section__title h2{
+  font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.02;
+}
+.section__head>a{
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:5px;white-space:nowrap;
+}
+.section__head>a:hover{color:var(--red);border-bottom-color:var(--red)}
+.section__lede{max-width:62ch;color:var(--grey);font-size:15px;margin:-16px 0 44px}
+@media(max-width:640px){
+  .section__head{padding:48px 0 28px;flex-direction:column;align-items:flex-start;gap:16px}
+  .section__lede{margin-top:-8px;margin-bottom:32px}
+}
+
+/* ---------- Univers : grille à filets ---------- */
+.univers{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--rule);border-left:1px solid var(--rule);
+  margin-bottom:72px;
+}
+.uni{
+  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:32px 24px 28px;
+  display:flex;flex-direction:column;gap:0;
+  min-height:280px;
+  position:relative;
+}
+.uni:hover h3{color:var(--red)}
+.uni__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.uni__icon{width:44px;height:44px;stroke:var(--ink);stroke-width:1;margin-top:26px}
+.uni h3{
+  margin-top:auto;padding-top:28px;
+  font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-.035em;line-height:1.05;
+}
+.uni p{margin-top:8px;font-size:13px;color:var(--grey)}
+.uni__count{
+  margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
+}
+.uni:hover .uni__count{color:var(--red)}
+@media(max-width:1000px){.univers{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.univers{grid-template-columns:1fr}.uni{min-height:0}}
+
+/* ---------- Familles de pièces : liste index ---------- */
+.cats{
+  border-top:1px solid var(--rule);
+  margin-bottom:72px;
+}
+.cat{
+  display:grid;
+  grid-template-columns:56px 28px 1fr auto auto;
+  align-items:center;gap:20px;
+  padding:20px 0;
+  border-bottom:1px solid var(--rule);
+}
+.cat__idx{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--grey);font-variant-numeric:tabular-nums}
+.cat svg{width:22px;height:22px;stroke:var(--ink);stroke-width:1.4}
+.cat strong{font-size:clamp(17px,2vw,22px);font-weight:700;letter-spacing:-.025em}
+.cat__n{font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat__arrow{font-size:16px;line-height:1;transition:transform .15s ease}
+.cat:hover strong{color:var(--red)}
+.cat:hover .cat__arrow{transform:translateX(4px);color:var(--red)}
+@media(max-width:640px){
+  .cat{grid-template-columns:36px 1fr auto;gap:12px;padding:16px 0}
+  .cat svg,.cat__n{display:none}
+}
+
+/* ---------- Produits ---------- */
+.products{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--rule);border-left:1px solid var(--rule);
+  margin-bottom:72px;
+}
+.product{
+  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  display:flex;flex-direction:column;
+}
+.product__img{
+  aspect-ratio:4/3;
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 39px,#f2f2f2 39px 40px),
+    repeating-linear-gradient(90deg,transparent 0 39px,#f2f2f2 39px 40px),
+    var(--white);
+}
+.product__img svg{width:56px;height:56px;stroke:#c9c9c9;stroke-width:1}
+.product__flag{
+  position:absolute;top:0;left:0;
+  font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  padding:6px 10px;
+  background:var(--ink);color:#fff;
+}
+.product__flag--new{background:var(--red)}
+.product__body{padding:20px;display:flex;flex-direction:column;flex:1}
+.product__ref{
+  font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);
+  font-variant-numeric:tabular-nums;
+}
+.product__name{
+  margin-top:8px;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.2;
+}
+.product:hover .product__name{color:var(--red)}
+.product__fit{margin-top:5px;font-size:12.5px;color:var(--grey)}
+.product__price{
+  margin-top:auto;padding-top:18px;
+  font-size:22px;font-weight:800;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+}
+.product__price small{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+@media(max-width:1000px){.products{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.products{grid-template-columns:1fr}}
+
+/* ---------- Éditorial ---------- */
+.edito{
+  display:grid;grid-template-columns:auto 1fr;gap:48px;
+  padding-bottom:72px;
+}
+.edito__num{padding-top:6px}
+.edito h2{font-size:clamp(26px,3.4vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.05;max-width:22ch}
+.edito p{margin-top:20px;max-width:64ch;color:var(--grey)}
+.edito p b{color:var(--ink);font-weight:600}
+.edito a{
+  display:inline-block;margin-top:28px;
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:6px;
+}
+.edito a:hover{color:var(--red);border-bottom-color:var(--red)}
+@media(max-width:640px){.edito{grid-template-columns:1fr;gap:20px;padding-bottom:48px}}
+
+/* ---------- Réassurance ---------- */
+.reassure{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--rule);border-left:1px solid var(--rule);
+  margin-bottom:72px;
+}
+.reassure__item{
+  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:28px 24px 32px;
+}
+.reassure__item svg{width:22px;height:22px;stroke:var(--ink);stroke-width:1.5}
+.reassure__item strong{
+  display:block;margin-top:22px;
+  font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+}
+.reassure__item span{display:block;margin-top:8px;font-size:13px;color:var(--grey);line-height:1.6}
+@media(max-width:900px){.reassure{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.reassure{grid-template-columns:1fr}}
+
+/* ---------- Pied de page ---------- */
+.footer{border-top:1px solid var(--ink)}
+.footer__grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+  padding:64px 24px;
+}
+.footer__brand p{margin-top:16px;font-size:13px;color:var(--grey);max-width:34ch;line-height:1.65}
+.footer h4{
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.footer li{margin-bottom:10px}
+.footer li a{font-size:13.5px;color:var(--grey)}
+.footer li a:hover{color:var(--red)}
+.footer__bottom{
+  border-top:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding-top:20px;padding-bottom:28px;
+}
+.footer__bottom>span{font-size:12px;color:var(--grey)}
+.footer__langs{display:flex}
+.footer__langs a{
+  font-size:10px;font-weight:600;letter-spacing:.14em;
+  padding:5px 10px;border:1px solid var(--rule);border-left:none;color:var(--grey);
+}
+.footer__langs a:first-child{border-left:1px solid var(--rule)}
+.footer__langs a.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.footer__langs a:hover:not(.is-active){color:var(--ink)}
+@media(max-width:900px){.footer__grid{grid-template-columns:1fr 1fr;gap:32px;padding:48px 16px}}
+@media(max-width:520px){.footer__grid{grid-template-columns:1fr}}
+
+/* ---------- Lien flottant ---------- */
+.backlink{
+  position:fixed;bottom:16px;left:16px;z-index:100;
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--white);border:1px solid var(--ink);
+  padding:9px 14px;
+}
+.backlink:hover{background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+
+<!-- Bandeau réassurance -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar__usp">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Pièces contrôlées &amp; garanties</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg> Expédition sous 24/48h</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6z"/></svg> Paiement sécurisé</span>
+    </div>
+    <select aria-label="Langue">
+      <option>FR</option><option>EN</option><option>DE</option><option>IT</option>
+      <option>ES</option><option>PT</option><option>NL</option>
+    </select>
+  </div>
+</div>
+
+<!-- En-tête -->
+<header class="header">
+  <div class="wrap header__main">
+    <a class="logo" href="#">
+      <strong>VAG<i>·</i>Recyclage</strong>
+      <small>Pièces auto d'occasion</small>
+    </a>
+    <form class="search" role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" placeholder="Référence OEM, pièce, modèle… ex. 1J0 615 301" aria-label="Recherche par référence OEM">
+      <button type="submit">Rechercher</button>
+    </form>
+    <div class="header__actions">
+      <a class="action" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Compte</span></a>
+      <a class="action" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9H7.7L6 3H3"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><span>Panier</span><i class="badge">2</i></a>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Navigation principale">
+    <div class="wrap">
+      <ul>
+        <li><a class="is-active" href="#">Accueil</a></li>
+        <li><a href="#univers">Univers VAG</a></li>
+        <li><a href="#univers">Univers BMW</a></li>
+        <li><a href="#univers">Univers 2CV</a></li>
+        <li><a href="#univers">Autres marques</a></li>
+        <li><a href="#nouveautes">Nouveautés</a></li>
+        <li><a class="nav--promo" href="#">Promotions</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- Héro typographique -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__meta">
+      <span class="secnum">01</span>
+      <span class="label label--grey">Depuis 2008 · Démontage &amp; recyclage auto</span>
+      <span class="rule"></span>
+    </div>
+    <h1>La pièce d'occasion qu'il vous faut, <em>contrôlée</em> et garantie.</h1>
+    <div class="hero__sub">
+      <p>Plus de 12 000 pièces référencées pour Volkswagen, Audi, Seat, Škoda, BMW, Citroën 2CV et bien d'autres. Recherchez par référence OEM ou par modèle.</p>
+      <div class="hero__links">
+        <a href="#univers">Parcourir les univers</a>
+        <a href="#nouveautes">Voir les nouveautés</a>
+      </div>
+    </div>
+    <form class="hero__search" role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" placeholder="Votre référence OEM — ex. 1J0 615 301" aria-label="Recherche par référence OEM">
+      <button type="submit">Rechercher</button>
+    </form>
+    <p class="hero__hint">Recherche instantanée dans <b>12 400</b> références en stock, mises à jour chaque jour.</p>
+  </div>
+</section>
+
+<!-- Chiffres clés -->
+<section class="stats" aria-label="Chiffres clés">
+  <div class="wrap">
+    <div class="stat"><strong>12 400</strong><span>Pièces en stock</span></div>
+    <div class="stat"><strong>24/48h</strong><span>Expédition suivie</span></div>
+    <div class="stat"><strong>100 %</strong><span>Pièces testées</span></div>
+    <div class="stat"><strong>7</strong><span>Langues · Europe entière</span></div>
+  </div>
+</section>
+
+<!-- Univers -->
+<section class="section" id="univers">
+  <div class="wrap">
+    <div class="section__head">
+      <div class="section__title">
+        <span class="secnum">02</span>
+        <h2>Choisissez votre univers</h2>
+      </div>
+      <a href="#">Tout le catalogue</a>
+    </div>
+    <p class="section__lede">Quatre grandes familles pour aller droit à vos pièces, avec pour chacune une page dédiée : présentation, gammes et modèles couverts.</p>
+    <div class="univers">
+      <a class="uni" href="#">
+        <div class="uni__top">
+          <span class="label label--red">Le cœur du stock</span>
+        </div>
+        <svg class="uni__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 14l2-5.5A2 2 0 0 1 6.9 7h10.2a2 2 0 0 1 1.9 1.5L21 14v5h-2.5M3 14v5h2.5M3 14h18M7 19h10"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        <h3>Univers VAG</h3>
+        <p>Volkswagen · Audi · Seat · Škoda</p>
+        <span class="uni__count">7 400 pièces →</span>
+      </a>
+      <a class="uni" href="#">
+        <div class="uni__top">
+          <span class="label label--grey">Youngtimers &amp; récentes</span>
+        </div>
+        <svg class="uni__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        <h3>Univers BMW</h3>
+        <p>Série 1 à 7 · E30, E36, E46…</p>
+        <span class="uni__count">2 100 pièces →</span>
+      </a>
+      <a class="uni" href="#">
+        <div class="uni__top">
+          <span class="label label--grey">Collection</span>
+        </div>
+        <svg class="uni__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 15c0-4 2-8 8-8s8 4 8 8v3h-2M4 15v3h2m-2-3h16M8 18h8"/><circle cx="8" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/></svg>
+        <h3>Univers 2CV</h3>
+        <p>2CV · Dyane · Méhari · Ami</p>
+        <span class="uni__count">1 300 pièces →</span>
+      </a>
+      <a class="uni" href="#">
+        <div class="uni__top">
+          <span class="label label--grey">Multi-marques</span>
+        </div>
+        <svg class="uni__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/></svg>
+        <h3>Autres marques</h3>
+        <p>Peugeot · Renault · Opel · Volvo…</p>
+        <span class="uni__count">1 600 pièces →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Familles de pièces -->
+<section class="section" id="familles">
+  <div class="wrap">
+    <div class="section__head">
+      <div class="section__title">
+        <span class="secnum">03</span>
+        <h2>Les grandes familles de pièces</h2>
+      </div>
+      <a href="#">Tout le catalogue</a>
+    </div>
+    <p class="section__lede">La même arborescence que votre back-office actuel, simplement mieux présentée.</p>
+    <div class="cats">
+      <a class="cat" href="#">
+        <span class="cat__idx">/01</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+        <strong>Extérieur &amp; carrosserie</strong>
+        <span class="cat__n">1 240 pièces</span>
+        <span class="cat__arrow">→</span>
+      </a>
+      <a class="cat" href="#">
+        <span class="cat__idx">/02</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+        <strong>Électricité</strong>
+        <span class="cat__n">980 pièces</span>
+        <span class="cat__arrow">→</span>
+      </a>
+      <a class="cat" href="#">
+        <span class="cat__idx">/03</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="m12 4 1.5 5.5L19 12l-5.5 1.5L12 20l-1.5-6.5L5 12l5.5-2.5z"/></svg>
+        <strong>Train roulant</strong>
+        <span class="cat__n">860 pièces</span>
+        <span class="cat__arrow">→</span>
+      </a>
+      <a class="cat" href="#">
+        <span class="cat__idx">/04</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 7a4 4 0 1 0-4 4l7 7 3-3-7-7a4 4 0 0 0 1-1Z"/></svg>
+        <strong>Moteur &amp; boîte</strong>
+        <span class="cat__n">720 pièces</span>
+        <span class="cat__arrow">→</span>
+      </a>
+      <a class="cat" href="#">
+        <span class="cat__idx">/05</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 11h16M10 11v8"/></svg>
+        <strong>Intérieur &amp; sellerie</strong>
+        <span class="cat__n">640 pièces</span>
+        <span class="cat__arrow">→</span>
+      </a>
+      <a class="cat" href="#">
+        <span class="cat__idx">/06</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a7 7 0 0 1-2 1.2L14 21h-4l-.4-2.6a7 7 0 0 1-2-1.2l-2.5 1-2-3.4 2-1.6A7 7 0 0 1 5 12a7 7 0 0 1 .1-1.2l-2-1.6 2-3.4 2.4 1a7 7 0 0 1 2-1.2L10 3h4l.4 2.6a7 7 0 0 1 2 1.2l2.5-1 2 3.4-2 1.6a7 7 0 0 1 .1 1.2Z"/></svg>
+        <strong>Visserie &amp; accessoires</strong>
+        <span class="cat__n">1 100 pièces</span>
+        <span class="cat__arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Sélection produits -->
+<section class="section" id="nouveautes">
+  <div class="wrap">
+    <div class="section__head">
+      <div class="section__title">
+        <span class="secnum">04</span>
+        <h2>Entrées récentes au démontage</h2>
+      </div>
+      <a href="#">Toutes les nouveautés</a>
+    </div>
+    <p class="section__lede">Le catalogue évolue chaque jour — ces blocs se remplissent automatiquement.</p>
+    <div class="products">
+      <a class="product" href="#">
+        <span class="product__img">
+          <span class="product__flag">Occasion · Testée</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 7a4 4 0 1 0-4 4l7 7 3-3-7-7a4 4 0 0 0 1-1Z"/></svg>
+        </span>
+        <span class="product__body">
+          <span class="product__ref">Réf. OEM 1J0 959 653</span>
+          <span class="product__name">Contacteur tournant airbag</span>
+          <span class="product__fit">Golf IV · Bora · Passat 3B</span>
+          <span class="product__price">34,90 € <small>TTC</small></span>
+        </span>
+      </a>
+      <a class="product" href="#">
+        <span class="product__img">
+          <span class="product__flag">Occasion · Testée</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>
+        </span>
+        <span class="product__body">
+          <span class="product__ref">Réf. OEM 34 11 6 764 540</span>
+          <span class="product__name">Étrier de frein avant droit</span>
+          <span class="product__fit">BMW E46 · 320d, 320i</span>
+          <span class="product__price">49,90 € <small>TTC</small></span>
+        </span>
+      </a>
+      <a class="product" href="#">
+        <span class="product__img">
+          <span class="product__flag product__flag--new">Neuf</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+        </span>
+        <span class="product__body">
+          <span class="product__ref">Réf. AZU 123</span>
+          <span class="product__name">Faisceau d'allumage complet</span>
+          <span class="product__fit">2CV6 · Dyane · Méhari</span>
+          <span class="product__price">24,90 € <small>TTC</small></span>
+        </span>
+      </a>
+      <a class="product" href="#">
+        <span class="product__img">
+          <span class="product__flag">Occasion · Testée</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="8" width="18" height="9" rx="2"/></svg>
+        </span>
+        <span class="product__body">
+          <span class="product__ref">Réf. OEM 8L0 837 019</span>
+          <span class="product__name">Poignée intérieure avant gauche</span>
+          <span class="product__fit">Audi A3 8L</span>
+          <span class="product__price">12,90 € <small>TTC</small></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Éditorial -->
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <div class="section__title">
+        <span class="secnum">05</span>
+        <h2>Un vrai centre de démontage, pas une marketplace</h2>
+      </div>
+    </div>
+    <div class="edito">
+      <div class="edito__num"></div>
+      <div>
+        <p style="margin-top:0">Chaque véhicule est démonté dans notre atelier. Les pièces sont <b>contrôlées, photographiées et référencées</b> avec leur numéro OEM avant mise en ligne : ce que vous voyez est ce que vous recevez.</p>
+        <p>Depuis plus de quinze ans, nous fournissons particuliers et professionnels partout en Europe, avec un conseil technique réel avant achat.</p>
+        <a href="#">Qui sommes-nous ?</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Réassurance -->
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <div class="section__title">
+        <span class="secnum">06</span>
+        <h2>Acheter en confiance</h2>
+      </div>
+    </div>
+    <div class="reassure">
+      <div class="reassure__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
+        <strong>Livraison soignée</strong>
+        <span>Expédition 24/48h, emballage renforcé, envoi suivi en Europe.</span>
+      </div>
+      <div class="reassure__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <strong>Pièces garanties</strong>
+        <span>Testées avant mise en ligne, garantie de fonctionnement au déballage.</span>
+      </div>
+      <div class="reassure__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <strong>Paiement sécurisé</strong>
+        <span>Carte bancaire, PayPal et virement. Transactions chiffrées.</span>
+      </div>
+      <div class="reassure__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4A8.6 8.6 0 0 1 8 19l-5 1.4L4.5 16A8.3 8.3 0 0 1 3.6 12 8.4 8.4 0 0 1 12 3.6a8.4 8.4 0 0 1 9 7.9Z"/></svg>
+        <strong>Conseil technique</strong>
+        <span>Un doute sur la compatibilité ? On vérifie avec vous avant l'achat.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pied de page -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="logo" href="#"><strong>VAG<i>·</i>Recyclage</strong></a>
+      <p>Centre de démontage et de recyclage automobile. Pièces d'occasion contrôlées et garanties, expédiées dans toute l'Europe.</p>
+    </div>
+    <div>
+      <h4>Univers</h4>
+      <ul>
+        <li><a href="#univers">Univers VAG</a></li>
+        <li><a href="#univers">Univers BMW</a></li>
+        <li><a href="#univers">Univers 2CV</a></li>
+        <li><a href="#univers">Autres marques</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="#">Bien choisir ses pièces</a></li>
+        <li><a href="#">Paiement &amp; livraison</a></li>
+        <li><a href="#">Conditions d'utilisation</a></li>
+        <li><a href="#">Mentions légales</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Nous contacter</a></li>
+        <li><a href="#">Demande de pièce</a></li>
+        <li><a href="#">Espace professionnel</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <span>© 2026 VAG Recyclage — Maquette d'habillage (thème Hummingbird, PrestaShop 9)</span>
+    <div class="footer__langs" aria-label="Langues disponibles">
+      <a class="is-active" href="#">FR</a><a href="#">EN</a><a href="#">DE</a><a href="#">IT</a><a href="#">ES</a><a href="#">PT</a><a href="#">NL</a>
+    </div>
+  </div>
+</footer>
+
+<a class="backlink" href="index.html">← Tous les designs</a>
+
+</body>
+</html>
